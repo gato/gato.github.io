@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><title>I asked a local AI to build 8 retro games in 8 days</title><style>*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#f5f7f8;color:#20303b;font-family:Georgia,"Times New Roman",serif;font-size:19px;line-height:1.72}main{max-width:900px;margin:0 auto;background:white;padding:60px 66px 80px}h1,h2,h3,figcaption,nav,table,.edition{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}h1{font-size:clamp(2rem,4.2vw,3rem);line-height:1.16;letter-spacing:-.04em;margin:0 0 16px;color:#172c3c}h1+p{font-size:1.15em;color:#53697b;line-height:1.5;margin:0 0 2em}h2{font-size:1.48em;line-height:1.25;color:#172c3c;letter-spacing:-.025em;margin:2.1em 0 .65em}p{margin:0 0 1.05em}a{color:#286b89;text-underline-offset:3px}figure{margin:1.7em 0 1.9em;border-bottom:1px solid #dce5e9;padding-bottom:12px}figure img{display:block;width:100%;height:auto}figcaption{font-size:.77em;line-height:1.45;color:#526777;margin-top:8px}pre{padding:16px;background:#edf2f5;border-radius:6px;overflow:auto;line-height:1.5}code{font:0.85em ui-monospace,SFMono-Regular,Consolas,monospace;overflow-wrap:anywhere}table{width:100%;border-collapse:collapse;font-size:.73em;line-height:1.5;margin:1.3em 0 1.7em;display:block;overflow-x:auto}th,td{text-align:left;vertical-align:top;padding:9px 10px;border-bottom:1px solid #dce5e9}th{background:#edf2f5;font-weight:650}ul{padding-left:1.25em}li{margin-bottom:.55em}hr{border:0;border-top:1px solid #cbd6dd;margin:3.6em 0}.appendix{font-size:2em}nav{font-size:13px;border-bottom:1px solid #dce5e9;padding-bottom:14px;margin-bottom:32px;display:flex;justify-content:space-between;gap:12px;color:#526777}nav a{text-decoration:none}.edition{font-size:12px;color:#526777;letter-spacing:.08em;text-transform:uppercase} @media(max-width:650px){body{font-size:17px}main{padding:28px 20px 50px}nav{margin-bottom:24px}th,td{padding:7px}h2{margin-top:1.8em}}@media print{body{background:white;font-size:11pt}main{padding:0;max-width:none}nav{display:none}figure{break-inside:avoid}h2{break-after:avoid}}
+:root{color-scheme:light}nav{flex-wrap:wrap;align-items:center}nav a:hover,a:hover{text-decoration:underline}a:focus-visible{outline:2px solid #286b89;outline-offset:3px}.byline{font:14px/1.5 system-ui,sans-serif;color:#526777;margin:-.9em 0 2em}.byline strong{color:#20303b}.resource-links{display:flex;gap:8px 18px;flex-wrap:wrap;margin-top:8px}.publication-info{border-top:1px solid #dce5e9;padding-top:1.5em;margin-top:2em;font:14px/1.6 system-ui,sans-serif;color:#526777;overflow-wrap:anywhere}.publication-info h2{font-size:1.1em;margin-top:0}.publication-info p{margin-bottom:.65em}a{overflow-wrap:anywhere}pre{white-space:pre-wrap}table{max-width:100%} @media print{@page{size:A4;margin:16mm 18mm 18mm;@bottom-center{content:counter(page) " / " counter(pages);font:9pt system-ui;color:#526777}}body{font-size:10.5pt;line-height:1.49}main{padding:0}h1{font-size:26pt}h1+p{font-size:13pt;margin-bottom:1.5em}h2{font-size:16pt;margin-top:1.4em}h3{break-after:avoid}#technical-appendix{break-before:page;break-after:avoid}p{orphans:3;widows:3}figure{margin:1em 0;break-inside:avoid}figure img{max-height:160mm;object-fit:contain}figcaption{font-size:9pt}table{display:table;overflow:visible;font-size:8.2pt;table-layout:auto}tr{break-inside:avoid}th,td{padding:5px 6px;overflow-wrap:anywhere}thead{display:table-header-group}.resource-links{display:none}.byline{margin:0 0 1.5em}a{color:#286b89;text-decoration:none}.publication-info{font-size:9pt;break-inside:avoid}hr{margin:2em 0}}
+
+/* Eight-game article: adapt existing site styling to V3's tables and example. */
+.table-scroll{max-width:100%;overflow-x:auto}.table-scroll table{display:table;min-width:620px}.table-scroll.retrospective table{min-width:700px}blockquote{margin:1.4em 0;padding:12px 18px;border-left:3px solid #286b89;background:#edf2f5}blockquote p:last-child{margin-bottom:0}.article-contents{font:13px/1.5 system-ui,sans-serif;display:flex;flex-wrap:wrap;gap:8px 18px;margin:0 0 2em}.article-contents a{overflow-wrap:anywhere}@media print{.table-scroll{overflow:visible}.table-scroll table,.table-scroll.retrospective table{min-width:0;width:100%;table-layout:fixed}.article-contents{display:none}blockquote{break-inside:avoid}h2#a-retrospective-across-the-eight-experiments{break-before:page}hr{display:none}}
+@media print{#technical-appendix{margin-top:0}#configuration-and-protocol + .table-scroll th:first-child{width:28%}#timing-and-verification-details + .table-scroll th:nth-child(1){width:18%}#timing-and-verification-details + .table-scroll th:nth-child(2){width:15%}#timing-and-verification-details + .table-scroll th:nth-child(3){width:27%}#timing-and-verification-details + .table-scroll th:nth-child(4){width:19%}#timing-and-verification-details + .table-scroll th:nth-child(5){width:21%}}
+
+/* Web-only gameplay demonstration. */
+.gameplay-video video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#172c3c}.gameplay-video figcaption a{white-space:nowrap}@media print{.gameplay-video{display:none}}
+</style><meta content="Marcelo Glezer" name="author"/><meta content="What eight experiments on a laptop revealed about coding agents, engineering discipline and the gap between generating software and delivering it." name="description"/><meta content="I asked a local AI to build 8 retro games in 8 days" name="citation_title"/><meta content="Glezer, Marcelo" name="citation_author"/><meta content="2026/12/14" name="citation_publication_date"/><meta content="https://gato.github.io/research/eight-retro-games/article.pdf" name="citation_pdf_url"/><meta content="I asked a local AI to build 8 retro games in 8 days" property="og:title"/><meta content="What eight experiments on a laptop revealed about coding agents, engineering discipline and the gap between generating software and delivering it." property="og:description"/><meta content="article" property="og:type"/><meta content="https://gato.github.io/research/eight-retro-games/" property="og:url"/><link href="https://gato.github.io/research/eight-retro-games/" rel="canonical"/></head><body><main><nav aria-label="Article navigation"><a href="/">← Research home</a><a href="https://github.com/gato/local-agentic-engineering-research">Research repository</a><a href="#technical-appendix">Technical appendix ↓</a></nav><h1>I asked a local AI to build 8 retro games in 8 days</h1><p><em>What eight experiments on a laptop revealed about coding agents, engineering discipline and the gap between generating software and delivering it.</em></p><div class="byline"><strong><a href="/about/">Marcelo Glezer</a></strong> · 14 December 2026 · Preliminary findings<div class="resource-links"><a href="article.pdf">Download PDF</a><a href="https://github.com/gato/local-agentic-engineering-research">Research documentation</a><a href="#citation-and-feedback">Cite or discuss this article</a></div></div><p>When a coding agent running on a laptop set out to recreate Arkanoid, it encountered a problem: how to reconstruct the layouts of the original 33 rounds.</p>
+<p>Its solution wasn't to painstakingly describe each level in code. It built an image-processing tool to extract brick positions and colours from screenshots, then turned that information into structured level definitions. When the tool mistook the parked paddle for a silver brick, the extraction logic needed correcting. An ordinary engineering problem, with an ordinary engineering solution.</p>
+<p>A few days later, the same model delivered a dungeon crawler with 104 passing automated tests. During normal gameplay, it was sometimes impossible to see or reliably attack the monsters.</p>
+<p>Both outcomes came from the same model, on the same laptop. The contrast is more interesting than either outcome in isolation.</p>
+<p>The original motivation for the experiment was not really about building games. It was about understanding the engineer building them: how it approaches a problem, how it chooses what to do next, and what it considers sufficient evidence that the work is finished.</p>
+<p>This is a first look at the experiment, organised around engineering questions rather than a day-by-day account of the eight builds. The detailed analysis of the execution traces is still in progress; the aim here is to share the observations that are already useful and identify the questions that deserve a closer look. The experience left me more optimistic about local AI, and with a rather different set of questions from the ones I started with.</p>
+<figure class="gameplay-video" id="gameplay-footage">
+<video controls playsinline preload="metadata" width="1280" height="720" poster="gameplay-poster.jpg" aria-label="Gameplay footage from all eight retro-game experiments">
+<source src="eight-retro-games.mp4" type="video/mp4">
+Your browser does not support embedded video. <a href="eight-retro-games.mp4">Download the gameplay montage (MP4)</a>.
+</video>
+<figcaption>Gameplay footage from the eight experiments (57 seconds). Recorded at different stages of development; the acceptance labels describe the final outcome, not necessarily the recorded revision. <a href="eight-retro-games.mp4">Open video (MP4)</a>.</figcaption>
+</figure>
+<h2 id="eight-games-one-laptop">Eight games, one laptop</h2>
+<p>Games are surprisingly useful engineering exercises. A screenshot can make an application look finished; gameplay exposes the gap rather quickly. Physics, collision detection, input handling, state transitions and domain rules all need to agree with one another. Classic games also provide an independently documented target behaviour against which to assess the result.</p>
+<p>The experiment used a MacBook Pro M4 Pro with 48 GB of unified memory, a quantised Qwen4-35B-A3B model, Unsloth Studio Desktop and OpenCode. Every game started in a fresh repository and session, with a product specification rather than a prescribed architecture. The agent was responsible for research, implementation and verification. Human playtesting determined whether further repairs were needed.</p>
+<p>The projects progressed from arcade games to simulations, an adventure game and a dungeon crawler. They were chosen to expose different engineering problems, so the results are best read as eight case studies rather than a ranking of comparable tasks.</p>
+<h2 id="the-results">The results</h2>
+<p>Eight initial builds in eight days. Including subsequent repairs, six were accepted as playable prototypes and two were not. Two needed no directed repair; four were accepted after additional repair sessions.</p>
+<div aria-label="Results and execution time" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Game</th>
+<th>Engineering challenge</th>
+<th style="text-align:right">Initial build</th>
+<th style="text-align:right">Total incl. repairs</th>
+<th>Gameplay verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Arkanoid</td>
+<td>Collision and level extraction</td>
+<td style="text-align:right">~1h 30m</td>
+<td style="text-align:right">~2h 07m</td>
+<td>Accepted after repairs</td>
+</tr>
+<tr>
+<td>Pac-Man</td>
+<td>Maze topology and ghost behaviour</td>
+<td style="text-align:right">2h 57m</td>
+<td style="text-align:right">4h 23m</td>
+<td>Accepted after repairs</td>
+</tr>
+<tr>
+<td>Blockout</td>
+<td>3D geometry and rotations</td>
+<td style="text-align:right">2h 26m</td>
+<td style="text-align:right">2h 26m</td>
+<td>Accepted without repair</td>
+</tr>
+<tr>
+<td>Prince of Persia</td>
+<td>Movement, animation and traps</td>
+<td style="text-align:right">7h 56m</td>
+<td style="text-align:right">9h 22m</td>
+<td>Not accepted</td>
+</tr>
+<tr>
+<td>Bubble Bobble</td>
+<td>Platform physics and feedback</td>
+<td style="text-align:right">2h 06m</td>
+<td style="text-align:right">3h 16m</td>
+<td>Accepted after repairs</td>
+</tr>
+<tr>
+<td>Lemmings</td>
+<td>Terrain simulation and skill effects</td>
+<td style="text-align:right">4h 33m</td>
+<td style="text-align:right">4h 33m</td>
+<td>Accepted, with limitations</td>
+</tr>
+<tr>
+<td>The Secret of Monkey Island</td>
+<td>Dialogue, navigation and puzzle state</td>
+<td style="text-align:right">2h 11m</td>
+<td style="text-align:right">3h 45m</td>
+<td>Accepted after repairs</td>
+</tr>
+<tr>
+<td>Eye of the Beholder</td>
+<td>Dungeon topology and RPG systems</td>
+<td style="text-align:right">1h 43m</td>
+<td style="text-align:right">~40h †</td>
+<td>Not accepted; substantially improved</td>
+</tr>
+</tbody>
+</table></div>
+<p><em>Times rounded to the nearest minute, from reported agent execution including tool use and investigation. † EoB's interrupted parallel repair makes its total provisional. <a href="#technical-appendix">Timing definitions and scope</a> are at the end. Acceptance means satisfactory gameplay in the tested portion, not complete historical fidelity or a full campaign playthrough.</em></p>
+<p>Blockout was the clearest autonomous success. Lemmings was playable without repair despite notable differences from the original. Prince of Persia and Eye of the Beholder never achieved reliable enough core gameplay to be accepted, although both contained substantial working systems.</p>
+<p>The difference between the initial and total times is revealing. An apparently quick delivery may simply have deferred the difficult work until the first playtest. Eye of the Beholder (EoB) was one of the quickest initial builds and by far the most time-consuming experiment overall. To understand why outcomes diverged so much, it helps to look beyond the finished games at how the agent solved individual engineering problems. A <a href="#a-retrospective-across-the-eight-experiments">case-by-case retrospective</a> follows the main article.</p>
+<h2 id="where-local-ai-was-particularly-effective">Where local AI was particularly effective</h2>
+<p>The Arkanoid extraction pipeline described at the beginning is a good place to start. It illustrates something more useful than code generation alone: the ability to recognise a task that should be delegated to deterministic software.</p>
+<p>Blockout offered another example. The agent developed tools to enumerate pieces and rotations. An early enumeration produced the wrong catalogue counts, so the algorithm was corrected against known counts and rotational invariants. The result was a playable 3D puzzle game, with no directed repair required.</p>
+<p>This is an appealing division of labour. The model reasons about the problem, chooses a representation and creates a tool. Conventional software executes the repetitive computation. The resulting artifacts can be inspected, tested and corrected without asking a language model to reason through every individual operation.</p>
+<p>That observation goes beyond games. When a coding agent is confronted with a large collection of structured or semi-structured information, the most useful thing it can generate may be a small program that makes the problem tractable, not the final answer itself.</p>
+<h2 id="where-things-became-more-interesting">Where things became more interesting</h2>
+<h3 id="a-working-feature-that-nobody-could-use">A working feature that nobody could use</h3>
+<p>The ability to construct useful tools and solve individual problems was encouraging. The next question was whether the resulting pieces worked together as a product. Pac-Man provides a particularly clear example: it contained a wraparound tunnel and a passing test for it, but while the ghosts could traverse the tunnel, the player couldn't enter it.</p>
+<p>The movement logic treated cells without pellets as non-walkable. The test placed Pac-Man beyond the edge directly, bypassing the path that the player needed to take. The wrapping mechanism worked; the game did not expose it correctly.</p>
+<p>That is a small example of a much broader problem: a test can establish that a component works without establishing that its behaviour is available through the product's real interface.</p>
+<p>Prince of Persia amplified the issue. The agent spent much of its initial run developing and validating a scripted campaign solution. Its final suite passed 87 tests, yet the basic running and jumping mechanics still felt wrong during normal play. The campaign verification was real engineering work, but its priorities did not match the experience of the player.</p>
+<p>The same gap between an isolated success and the overall experience appeared in EoB. The model implemented character creation, inventory, spell preparation, maps and a substantial dungeon engine. Repairs eliminated crashes and made environmental objects visible. Yet combat remained unreliable: the rules governing movement, visibility and targeting did not always agree. A successful automated combat scenario did not establish reliable behaviour across unplanned encounters.</p>
+<p>In Lemmings, the mismatch was smaller but equally instructive: a research subagent correctly established that higher release rates make lemmings emerge faster, yet the engine treated the rate as a time interval and reversed that behaviour. In each case, useful work had been done; the problem was ensuring that the pieces agreed and served the intended behaviour. These are opportunities to improve verification and integration, not reasons to dismiss the capabilities already demonstrated.</p>
+<h3 id="five-agents-on-one-machine">Five agents on one machine</h3>
+<p>EoB also offered a chance to observe how the agent organised work at a larger scale. The initial build had used a guide to a later adaptation rather than the original game's campaign, so the repair involved reconstructing the dungeon levels. The parent agent delegated several of them to four parallel implementation workers. The apparent independence of the levels made this look like a sensible decomposition.</p>
+<p>But the workers repeatedly investigated similar map geometry and connectivity problems. On the shared inference server, first-token delay estimates reached a median of roughly half an hour for each of the four workers. One eventually encountered a context-compaction failure. A busy fleet was not necessarily a productive one.</p>
+<p>The parallel phase was interrupted. The remaining work was reorganised around a versioned <code>TODO.md</code>, sequential milestones, verification and incremental Git commits. The agent finished the planned reconstruction and integration milestones in roughly nine hours; reported decoding throughput returned to around 50 tokens per second. The resulting build still needed a further repair, and it inherited substantial work from the earlier agents.</p>
+<p>The mechanism behind the slowdown deserves a separate investigation. Contention, queuing, prefill and cache reuse are plausible contributors, but their individual effects have not yet been isolated. What is clear is that the decomposition of engineering work and the scheduling of inference requests are two different problems.</p>
+<h2 id="four-practices-worth-taking-into-the-next-project">Four practices worth taking into the next project</h2>
+<p>The tool-building successes and the difficulties with verification and delegation point to a common opportunity: give the agent more dependable ways to coordinate and check its work. The following four practices are starting points for the next project, whether the model runs locally or is hosted. Each follows from an observation in the experiment; their effectiveness still deserves controlled evaluation.</p>
+<h3 id="1-keep-project-state-outside-the-conversation">1. Keep project state outside the conversation</h3>
+<p>After the interrupted EoB repair, a versioned TODO file gave the parent agent a place to record inherited work, missing levels, dependencies and verification milestones. Git made the resulting work recoverable and reviewable.</p>
+<p>Maintain a small engineering ledger that distinguishes <em>missing</em>, <em>implemented</em>, <em>verified</em> and <em>deferred</em>. Record what was actually checked and against which revision. A Markdown file is sufficient to start; the value is in the state it represents, not the format.</p>
+<h3 id="2-measure-deliverables-not-activity">2. Measure deliverables, not activity</h3>
+<p>Prince of Persia accumulated extensive reasoning and campaign tests without resolving movement problems. EoB's parallel workers accumulated activity while several required level implementations remained unfinished.</p>
+<p>Define a milestone by an observable artifact and a verification result. A completed level, an executable feature or a regression test with a reproducible failure tells us more about progress than a token count. This also helps distinguish valuable exploration from a loop that is no longer making useful progress.</p>
+<h3 id="3-establish-shared-contracts-before-delegating">3. Establish shared contracts before delegating</h3>
+<p>Clear milestones help track progress, but the work behind those milestones also needs to fit together. The EoB workers independently investigated related geometry problems; later, its renderer, movement and combat checks still disagreed about the world. The release-rate discrepancy in Lemmings shows why shared semantics matter even when the research itself is correct.</p>
+<p>Validate a representative vertical slice before distributing the rest. Agree on the shared representation, semantics and verification tools. Only then delegate the repetitive or independent parts. On a constrained inference server, separate conversation contexts need not imply concurrent decoding.</p>
+<h3 id="4-make-acceptance-independent-of-the-implementation-strategy">4. Make acceptance independent of the implementation strategy</h3>
+<p>Even when components share a contract, their behaviour must be checked through the product itself. Pac-Man's wrap test passed despite an inaccessible tunnel. The more complex Prince of Persia and EoB suites similarly missed important user-facing behaviours.</p>
+<p>Define acceptance in terms of what the user must be able to do. Let component tests isolate mechanisms, but include a test that starts from an ordinary application state and reaches the feature through its actual interface. Vary scenarios rather than relying on a single successful path discovered by the implementation agent.</p>
+<p>For example:</p>
+<blockquote>
+<p><strong>Requirement:</strong> a player can use the side tunnel.<br/>
+<strong>Component test:</strong> crossing the screen boundary wraps the position.<br/>
+<strong>Acceptance test:</strong> navigate from the starting maze to the tunnel using normal controls, and traverse it in both directions.<br/>
+<strong>Evidence:</strong> observed movement and expected destination, recorded against the tested commit.</p>
+</blockquote>
+<p>This applies just as readily to authentication, checkout or distributed workflows. A working endpoint is not proof that the user can reach it. The two types of test are complementary, not competing.</p>
+<h2 id="an-encouraging-direction">An encouraging direction</h2>
+<p>These practices are familiar because the problems are familiar, even if the agent doing the work is new. A model running on a laptop demonstrated the ability to design algorithms, construct tools, implement substantial systems and recover from some fairly difficult engineering failures. That capability is worth understanding on its own merits.</p>
+<p>Many of the remaining problems concern coordination, state, resource allocation, contracts and verification. Software engineering has decades of experience with these things. The interesting possibility is that some of this experience can help make the intelligence already available more useful, rather than relying exclusively on larger models to solve every problem.</p>
+<p>How much of engineering reliability must come from the model itself, and how much can be provided by the system around it? Would independent acceptance from the outset change these outcomes? What is the right way to schedule multiple agents on one inference server?</p>
+<p>I don't know the answers yet. The next investigations will focus on Prince of Persia's verification priorities and Eye of the Beholder's source selection, delegation and integration. Eight experiments cannot settle those questions, but they offer a useful starting point for investigating them.</p>
+<hr/>
+<h2 id="a-retrospective-across-the-eight-experiments">A retrospective across the eight experiments</h2>
+<p>A useful retrospective asks not only what worked or failed, but what should change next time. The following actions are proposals for subsequent experiments, not additional repairs to these eight builds.</p>
+<div aria-label="Case-by-case retrospective" class="table-scroll retrospective" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Experiment</th>
+<th>What went well</th>
+<th>What went wrong</th>
+<th>Next action or question</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Arkanoid</td>
+<td>Automated extraction of level layouts; usable mouse controls after repair.</td>
+<td>Initial paddle and replacement-ball behaviour; extraction false positives.</td>
+<td>Verify the serve-and-restart lifecycle with real input and sample extracted layouts independently.</td>
+</tr>
+<tr>
+<td>Pac-Man</td>
+<td>Detailed ghost behaviour; effective tunnel repair.</td>
+<td>A passing wrap test bypassed the inaccessible tunnel entrance.</td>
+<td>Test navigation through normal controls, not only the isolated wrapping mechanism.</td>
+</tr>
+<tr>
+<td>Blockout</td>
+<td>Computational piece enumeration and rotational checks; immediately playable.</td>
+<td>Early catalogue enumeration required correction.</td>
+<td>Investigate whether known invariants contributed to the autonomous success; retain them as independent acceptance checks.</td>
+</tr>
+<tr>
+<td>Prince of Persia</td>
+<td>Substantial campaign and trap simulation; scripted progression.</td>
+<td>Running and jumping remained unreliable despite extensive verification.</td>
+<td>Analyse why campaign solvability took priority over basic movement; introduce movement acceptance gates early.</td>
+</tr>
+<tr>
+<td>Bubble Bobble</td>
+<td>Level reconstruction, repaired platform mechanics and improved feedback.</td>
+<td>Initial jumps and sprite facing were wrong; audio and death feedback needed another repair.</td>
+<td>Verify jump reachability with the actual level geometry and ordinary controls before expanding content.</td>
+</tr>
+<tr>
+<td>Lemmings</td>
+<td>Modular simulation, terrain operations and eight skills; playable early levels.</td>
+<td>Release-rate semantics and several puzzle behaviours departed from researched rules.</td>
+<td>Check researched requirements against the engine before validating or adapting level solutions.</td>
+</tr>
+<tr>
+<td>Monkey Island</td>
+<td>Adventure-state engine and repair of viewport, interaction and examination defects.</td>
+<td>Scripted progression missed UI and rendering failures, including invisible objects.</td>
+<td>Exercise real scene navigation, object discovery and dialogue through the running application earlier.</td>
+</tr>
+<tr>
+<td>Eye of the Beholder</td>
+<td>Source reconstruction, RPG subsystems, diagnostic tools and substantial recovery.</td>
+<td>Wrong initial source, inefficient parallel work and unresolved combat integration.</td>
+<td>Investigate resource contention, source validation and shared spatial contracts; keep independent encounter tests.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Several failures arose at the boundary between systems, between a researched requirement and its implementation, or between a working mechanism and the route by which a user reaches it.</p>
+<h2 class="appendix" id="technical-appendix">Technical appendix</h2>
+<h3 id="configuration-and-protocol">Configuration and protocol</h3>
+<div aria-label="Configuration" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Configuration</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hardware</td>
+<td>MacBook Pro M4 Pro, 48 GB unified memory</td>
+</tr>
+<tr>
+<td>Model</td>
+<td><code>unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_XL</code> (35B total / 3B active, model designation)</td>
+</tr>
+<tr>
+<td>Quantisation</td>
+<td>GGUF, UD-Q4_K_XL (4-bit class)</td>
+</tr>
+<tr>
+<td>Inference</td>
+<td>Unsloth Studio Desktop</td>
+</tr>
+<tr>
+<td>Harness</td>
+<td>OpenCode V2 (2.2.5)</td>
+</tr>
+<tr>
+<td>Reasoning / context</td>
+<td>Medium; 262,144 tokens configured</td>
+</tr>
+<tr>
+<td>KV cache / speculation</td>
+<td>q8_0 and MTP configured; effective backend settings not independently verified</td>
+</tr>
+</tbody>
+</table></div>
+<p>Eight initial builds were produced December 5–12, 2026. EoB's final runtime repair continued into December 13. Implementation inference was local; the experiment was not offline. Online reference research was permitted, and ChatGPT was used outside the coding sessions for prompt preparation, source and trace analysis, and defect diagnosis. Directed repairs generally provided symptoms and desired behaviour, with more explicit workflow instructions and technical diagnoses in the later EoB interventions. The prompts and available browser capabilities evolved during the experiment.</p>
+<p>Independent implementation without copying game code or assets was intended. Trace reviews found deviations from the source-research restrictions, including consultation of existing recreation code during a PoP repair. A protocol violation is not evidence of direct copying. Separate repositories and fresh sessions were not enforced filesystem sandboxes; this is not a clean-room certification.</p>
+<h3 id="timing-and-verification-details">Timing and verification details</h3>
+<div aria-label="Detailed execution and tests" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Game</th>
+<th style="text-align:right">Initial execution</th>
+<th style="text-align:right">Directed repair execution</th>
+<th style="text-align:right">Combined execution</th>
+<th style="text-align:right">Final automated suite</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Arkanoid</td>
+<td style="text-align:right">~90m</td>
+<td style="text-align:right">13m 24s + 23m 33s</td>
+<td style="text-align:right">~2h 06m 57s</td>
+<td style="text-align:right">97/97 unit; 39/39 browser (reported)</td>
+</tr>
+<tr>
+<td>Pac-Man</td>
+<td style="text-align:right">177m 06s</td>
+<td style="text-align:right">20m 05s + 66m</td>
+<td style="text-align:right">4h 23m 11s</td>
+<td style="text-align:right">59/59</td>
+</tr>
+<tr>
+<td>Blockout</td>
+<td style="text-align:right">145m 49s</td>
+<td style="text-align:right">None</td>
+<td style="text-align:right">2h 25m 49s</td>
+<td style="text-align:right">32/32</td>
+</tr>
+<tr>
+<td>Prince of Persia</td>
+<td style="text-align:right">476m 28s</td>
+<td style="text-align:right">~85m 51s active</td>
+<td style="text-align:right">~9h 22m 19s</td>
+<td style="text-align:right">87/87</td>
+</tr>
+<tr>
+<td>Bubble Bobble</td>
+<td style="text-align:right">125m 30s</td>
+<td style="text-align:right">48m 11s + 22m 46s</td>
+<td style="text-align:right">3h 16m 27s</td>
+<td style="text-align:right">36/36</td>
+</tr>
+<tr>
+<td>Lemmings</td>
+<td style="text-align:right">273m 09s</td>
+<td style="text-align:right">None</td>
+<td style="text-align:right">4h 33m 09s</td>
+<td style="text-align:right">59/59; 10 scripted wins</td>
+</tr>
+<tr>
+<td>Monkey Island</td>
+<td style="text-align:right">131m 12s</td>
+<td style="text-align:right">59m 19s + 33m 59s</td>
+<td style="text-align:right">3h 44m 30s</td>
+<td style="text-align:right">176/176</td>
+</tr>
+<tr>
+<td>Eye of the Beholder</td>
+<td style="text-align:right">103m 24s</td>
+<td style="text-align:right">~27h parallel + 534m 42s sequential + 144m 28s final</td>
+<td style="text-align:right">~40h (provisional)</td>
+<td style="text-align:right">104/104; reported browser scenario</td>
+</tr>
+</tbody>
+</table></div>
+<p>Execution durations include agent investigation, tools and within-turn waits, not just decoding. Human review, archival work and known idle gaps between turns are excluded. PoP had a further ~2h 33m unexpected idle period during repair, excluded from its active total. Arkanoid's initial duration is rounded at source. EoB's interrupted parallel phase is an approximate wall-time estimate pending full session reconciliation, not a sum of overlapping child sessions or measured GPU compute. For that reason there is no precise aggregate execution total. The counts above describe different suites, not comparable numbers of independent scenarios.</p>
+<p>Final EoB tests were independently rerun; the browser acceptance scenario was reported by the agent. Its source includes state-assisted target selection and a direct input-state reset, so it is not strictly a black-box end-to-end test. The observed first-token delays are derived from persisted session timestamps; they do not measure GPU wait in isolation. The sequential recovery changed both execution scheduling and workflow and inherited partial implementations, so it does not establish a causal speedup.</p>
+<h3 id="evidence-and-limitations">Evidence and limitations</h3>
+<p>This is an exploratory personal study: one implementation attempt per game, differing tasks and evolving tools, no matched model or human comparison, no energy or equivalent cloud-cost measurement. Practical acceptance is based on sampled gameplay; complete campaigns, exact historical fidelity and all rule interactions remain unverified. Source provenance is assessed separately from playability. The public research record contains methodology and preliminary findings; game implementations, commercial-game materials and raw traces remain private. Detailed EoB timeline and provenance analysis is ongoing. Game names identify historical reference subjects, without implying affiliation with their rights holders.</p>
+<footer class="publication-info" id="citation-and-feedback"><h2>Citation and feedback</h2><p>Glezer, M. (2026). <em>I asked a local AI to build 8 retro games in 8 days</em>. <a href="https://gato.github.io/research/eight-retro-games/">https://gato.github.io/research/eight-retro-games/</a></p><p>Companion research documentation: <a href="https://github.com/gato/local-agentic-engineering-research">local-agentic-engineering-research</a>. Preliminary findings; detailed scorecards and forensic analyses are being documented separately.</p><p>Technical feedback and questions are welcome via <a href="https://github.com/gato/local-agentic-engineering-research/issues">GitHub Issues</a>.</p><p>Personal research, independent of any employer or affiliated organization. Third-party rights remain with their respective owners.</p></footer></main></body></html>
